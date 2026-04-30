@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "AI Form Solver",
+  "version": "1.0.0",
+  "description": "Reads Google Forms / Microsoft Forms questions and uses AI (OpenAI) to suggest or auto-fill answers. Supports text, MCQ, and image questions in Arabic and English.",
+  "author": "Wael Abosamra",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": [
+    "https://docs.google.com/*",
+    "https://forms.office.com/*",
+    "https://*.office.com/*",
+    "https://api.openai.com/*",
+    "https://openrouter.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Form Solver",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://docs.google.com/forms/*"],
+      "js": ["content/common.js", "content/google_forms.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://forms.office.com/*", "https://*.office.com/*"],
+      "js": ["content/common.js", "content/ms_forms.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "autofill-form": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "AI: Auto-fill all form questions"
+    },
+    "suggest-form": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "AI: Show answer suggestions panel"
+    },
+    "close-panel": {
+      "suggested_key": { "default": "Alt+Shift+X" },
+      "description": "AI: Close suggestions panel"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content/overlay.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

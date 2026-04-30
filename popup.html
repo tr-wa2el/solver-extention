@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AI Form Solver</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🤖</div>
+    <div class="header-text">
+      <div class="title">AI Form Solver</div>
+      <div class="subtitle">Google &amp; Microsoft Forms</div>
+    </div>
+    <label class="switch ml-auto">
+      <input type="checkbox" id="enabled" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="section">
+    <label>Provider</label>
+    <div class="seg" id="providerSeg">
+      <button type="button" data-val="openai" class="seg-btn active">OpenAI</button>
+      <button type="button" data-val="openrouter" class="seg-btn">OpenRouter</button>
+    </div>
+  </div>
+
+  <div class="section" id="orKeySection" style="display:none">
+    <label>OpenRouter API Key</label>
+    <input type="password" id="openrouterApiKey" placeholder="sk-or-..." />
+    <div class="hint"><a href="https://openrouter.ai/keys" target="_blank">Get key →</a></div>
+  </div>
+
+  <div class="section">
+    <label>Text model</label>
+    <select id="textModel"></select>
+  </div>
+
+  <div class="section">
+    <label>Vision model <span class="muted">(image questions)</span></label>
+    <select id="visionModel"></select>
+  </div>
+
+  <div class="row-2">
+    <div class="section half">
+      <label>Mode</label>
+      <select id="mode">
+        <option value="autofill">Auto-fill</option>
+        <option value="suggest">Suggest</option>
+      </select>
+    </div>
+    <div class="section half">
+      <label>Language</label>
+      <select id="language">
+        <option value="auto">Auto</option>
+        <option value="ar">Arabic</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section">
+    <label>Delay between questions</label>
+    <div class="delay-row">
+      <div class="delay-field">
+        <span class="delay-lbl">Min</span>
+        <input type="number" id="delayMin" min="0" max="10000" step="100" />
+        <span class="delay-unit">ms</span>
+      </div>
+      <div class="delay-sep">—</div>
+      <div class="delay-field">
+        <span class="delay-lbl">Max</span>
+        <input type="number" id="delayMax" min="0" max="10000" step="100" />
+        <span class="delay-unit">ms</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="solveAll" class="secondary">📝 Suggest  <kbd>Alt+Shift+S</kbd></button>
+    <button id="autofillAll" class="primary">⚡ Auto-fill  <kbd>Alt+Shift+F</kbd></button>
+  </div>
+
+  <div class="shortcuts-hint">
+    <span>Close panel</span><kbd>Alt+Shift+X</kbd>
+    <span style="margin-left:10px">or</span><kbd>Esc</kbd>
+  </div>
+
+  <div class="footer">
+    <a href="#" id="openOptions">API Keys &amp; Settings</a>
+    <span id="status"></span>
+  </div>
+  <div style="text-align:center;font-size:10px;color:#888;padding:4px 0 2px;">Made by Wael Abosamra</div>
+
+  <script src="models.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
